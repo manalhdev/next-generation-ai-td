@@ -127,17 +127,25 @@ suivis et si je peux push ? »
 **What was not delegated to the assistant:** SQL, reference values, vote function, routing rule,
 cross-review content, report figures, any git command that writes to the repository.
 
-## 2026-12-11 — TD 3, analysis, review of pair A, slides (Claude Code, Claude Opus 5.5), Manal Hassan
+## 2026-12-11 — TD 3, analysis, review of pair A, slides, modified case (Claude Code, Claude Opus 5.5), Manal Hassan
 
-**Prompts (verbatim):** « Manal : l'analyse et le cas du jour […] je dois faire ça », « retire-la toi », « oui », « ok faisons ce qui reste à faire »; for the slides: « on veut faire aussi un support de présentation […] choisis-moi 5 templates sur Figma et une fois que j'aurai choisi tu pourras faire la diapo ».
+**Prompts (verbatim):** « Manal : l'analyse et le cas du jour […] je dois faire ça », « retire-la toi », « oui », « ok faisons ce qui reste à faire »; for the slides: « on veut faire aussi un support de présentation […] choisis-moi 5 templates sur Figma et une fois que j'aurai choisi tu pourras faire la diapo »; later: « avant ça je veux que tu me fasse un script pour accompagner le support et montrer qu'on a compris », « fait le doc en html dans le meme style de la diapo », « il reste quoi a faire », « fais tout ce que tu peux faire pour avancer ».
 
 **What the assistant did:**
 - wrote `td3/analysis.md`: the two tipping points, the Wilson intervals and the reading at the upper bound, from `td3/configurations-td3.csv` and `td3/decision.md`;
 - recomputed line 5 of the table without the script and filled `td3/review-A.md` (pair C reviews pair A); found the rounding of `reports/td3.md` (0.011823 instead of 0.011824) and fixed it;
 - removed from `td3/decision.md` and `td3/slide3-sources.md` the annual projection of a known subtotal (79 USD), which the assignment forbids; renamed `decision-td3.md` to `decision.md`;
-- built the slides in Figma through the Figma connector, from the figures of the repository, and exported `td3/slides/td3-slides.pdf`. Slide 1 (models x questions table) was rebuilt by the sub-group; its 120 cells were checked against the traces.
+- built the slides in Figma through the Figma connector, from the figures of the repository, and exported `td3/slides/td3-slides.pdf`. Slide 1 (models x questions table) was rebuilt by the sub-group; its 120 cells were checked against the traces;
+- wrote `td3/modified_case.py` and `td3/modified-case.md` (gpt-oss-120b withdrawn: refused calls counted as access failures at cost 0; new table, new decision, difference explained); `td3/modified-case-table.csv` is the output of the script;
+- resolved a rebase conflict on `td3/README.md` (rows of both sides kept, decision file name corrected), then listed the modified case and its command in `td3/README.md`;
+- completed slide 1 in Figma (cause of the failures, the three invalid SQL shown apart, public index of each model from the portfolio) and exported the PDF again;
+- brought the statuses and links of `reports/td3.md` up to date with the repository, completed the contribution row of Manal Hassan, and corrected the decision file name in the template `td3/review-B.md`;
+- wrote, outside the repository, a question-and-answer sheet to prepare the questions of the instructor at the table.
 
 **Decisions:**
 - Every figure was recomputed from the repository files before it was written; the tipping points keep the cost of an abstention A as a symbol, because the use case gives only the order of the costs.
+- The modified case is simulated on the stored traces: no model was called.
+- The cross-reviews B and C were not written by the assistant: they belong to pairs A and B.
+- This use goes beyond the group rule stated at the top of this file (the assistant wrote the analysis, the modified case and the content of review A); it is declared here in full.
 - Manal Hassan committed and pushed every change herself.
 
