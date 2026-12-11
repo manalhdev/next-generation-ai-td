@@ -10,16 +10,16 @@ The commit handed in is the one recorded in Moodle (full hash). Everything below
 |---|---|---|
 | Data of the day copied as received | [td3/day-prices.csv](../td3/day-prices.csv), [td3/traces-day-model.csv](../td3/traces-day-model.csv), [.jsonl](../td3/traces-day-model.jsonl) | done |
 | 1 — Configuration table, prices of 2026-12-02 | [td3/configurations-td3.md](../td3/configurations-td3.md), [.csv](../td3/configurations-td3.csv), script [td3/cost_configurations.py](../td3/cost_configurations.py) | done: 8 configurations, coverage and two cost columns on every line |
-| 1 — Price and spend evidence | [td3/preuves-prix-depense.md](../td3/preuves-prix-depense.md) | done, except the Groq Free plan screenshots (`td3/evidence/`), still to add |
+| 1 — Price and spend evidence | [td3/preuves-prix-depense.md](../td3/preuves-prix-depense.md), [td3/evidence/](../td3/evidence/) | done: Groq Free plan screenshots of the accounts A, B and D (`8c23b31`) |
 | 1 — One call by hand, costs checked by hand | [td3/README.md](../td3/README.md) (gpt-oss-120b on C09, `traces-td1.csv` line 18: 0.000591 USD), [td3/verification-couts.md](../td3/verification-couts.md) | done |
-| 2 — Decision | [td3/decision-td3.md](../td3/decision-td3.md) | use case, configurations compared and chosen configuration done; cost of an error and of an abstention not yet in USD, so the total cost per question is not yet computed |
-| 2 — Three slides | [td3/slide3.md](../td3/slide3.md) | slide 3 done; slides 1 and 2 still to add |
-| 3 — Tipping point, interval, limits | `td3/analysis.md` | intervals in section 5 below; tipping point still to add |
-| 4 — Cross-review | [td3/review-A.md](../td3/review-A.md) (C reviews A), [td3/review-B.md](../td3/review-B.md) (A reviews B), [td3/review-C.md](../td3/review-C.md) (B reviews C) | what to recompute is set in each file; reviewers, findings and fixes still to write. One independent check already exists ([td3/verification-couts.md](../td3/verification-couts.md)) |
-| 5 — Modified case of the day | `td3/modified-case.md` | still to add |
+| 2 — Decision | [td3/decision.md](../td3/decision.md) | use case, configurations compared and chosen configuration done. The cost of an error E and of an abstention A are not given in USD: the use case gives only their order (E > A), so the total cost per question is written with E and A, and the choice is read through the tipping point of [td3/analysis.md](../td3/analysis.md) |
+| 2 — Three slides | [td3/slides/td3-slides.pdf](../td3/slides/td3-slides.pdf), text of slide 3 in [td3/slide3.md](../td3/slide3.md) | done: title page and the three slides, exported from Figma. Slide 1 gives the cause of the failures, the three invalid SQL apart, and the public index of each model |
+| 3 — Tipping point, interval, limits | [td3/analysis.md](../td3/analysis.md) | done (`4dd57a2`): tipping point against the 2-of-3 panel and against gpt-oss-120b alone, Wilson intervals, decision read again at the upper bound, limits |
+| 4 — Cross-review | [td3/review-A.md](../td3/review-A.md) (C reviews A), [td3/review-B.md](../td3/review-B.md) (A reviews B), [td3/review-C.md](../td3/review-C.md) (B reviews C) | review A done (`e9ffca4`): line 5 recomputed without the script, one rounding of this report fixed. Reviews B and C: what to recompute is set in each file; reviewers, findings and fixes still to write. One independent check already exists ([td3/verification-couts.md](../td3/verification-couts.md)) |
+| 5 — Modified case of the day | [td3/modified-case.md](../td3/modified-case.md), [table](../td3/modified-case-table.csv), script [td3/modified_case.py](../td3/modified_case.py) | done (`1ac2115`): gpt-oss-120b withdrawn; the recommendation moves to the 3-of-5 quorum (13 / 7 / 0) |
 | 6 — Figures of slide 3 linked to evidence | [td3/slide3-sources.md](../td3/slide3-sources.md) | done |
 
-Rebuild command (from the root, fresh clone, no key, no network): `python3 td3/cost_configurations.py`.
+Rebuild commands (from the root, fresh clone, no key, no network): `python3 td3/cost_configurations.py` for the table, `python3 td3/modified_case.py` for the modified case.
 
 ## 2. Results observed (configuration table, prices of 2026-12-02)
 
@@ -38,7 +38,7 @@ Source: [td3/configurations-td3.csv](../td3/configurations-td3.csv), produced by
 
 The two updated prices: gpt-oss-120b went from 0.15 / 0.60 to **0.33 / 0.71** USD per million tokens (input / output), and gpt-oss-20b from 0.075 / 0.30 to **0.17 / 0.36**. On the same tokens, the cost of 120B alone rises from 0.004920 to 0.007776 USD (+58 %).
 
-**Decision** ([td3/decision-td3.md](../td3/decision-td3.md)). The use case is a revenue figure shown to a customer. A wrong figure reaches the customer before anyone corrects it, and an abstention only sends the request to human review. The chosen configuration is the **routing rule with a quorum check**: gpt-oss-20b first, with a 2-of-3 quorum, on the period and product questions; a 3-of-5 quorum on the age questions; and a `COUNT(*)` check on any delivered value of 0. On the twenty questions it gives 15 correct, 5 with no answer and 0 wrong. The single models deliver silent wrong values (gpt-oss-20b on C02; the model of the day on C18 and C19), and the 2-of-3 panel of TD 2 delivered the wrong consensus on C09. Its API equivalent is N/A (60 of 90 calls priced, subtotal 0.032950 USD), and its real spend is 0.
+**Decision** ([td3/decision.md](../td3/decision.md)). The use case is a revenue figure shown to a customer. A wrong figure reaches the customer before anyone corrects it, and an abstention only sends the request to human review. The chosen configuration is the **routing rule with a quorum check**: gpt-oss-20b first, with a 2-of-3 quorum, on the period and product questions; a 3-of-5 quorum on the age questions; and a `COUNT(*)` check on any delivered value of 0. On the twenty questions it gives 15 correct, 5 with no answer and 0 wrong. The single models deliver silent wrong values (gpt-oss-20b on C02; the model of the day on C18 and C19), and the 2-of-3 panel of TD 2 delivered the wrong consensus on C09. Its API equivalent is N/A (60 of 90 calls priced, subtotal 0.032950 USD), and its real spend is 0.
 
 ## 3. Successes and failures, with their traces
 
@@ -83,8 +83,8 @@ The two updated prices: gpt-oss-120b went from 0.15 / 0.60 to **0.33 / 0.71** US
 - The twenty rows of the model of the day are **replayed** (pilot run of 2026-09-25, `nature = replay`). They are not a consumption of the day, and their real spend is N/A.
 - Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
 - The API equivalent is N/A for every configuration that calls Cohere, Dots or the model of the day. The known subtotals are not totals.
-- The real spend of 0 USD on Groq relies on the Free plan of the keys used. The traces have an empty `cost_native`, and the proof is the account screenshots, still to add in `td3/evidence/`. Without them, this spend is N/A, not 0.
-- The cost of human review is not measured, although with 5 abstentions of 20 it weighs more than the API calls ([td3/decision-td3.md](../td3/decision-td3.md)).
+- The real spend of 0 USD on Groq relies on the Free plan of the keys used. The traces have an empty `cost_native`; the proof is the plan page of the accounts A, B and D in `td3/evidence/`, captured on 11 December 2026. These screenshots show the plan of that day, while the calls date from 21 October 2026.
+- The cost of human review is not measured, although with 5 abstentions of 20 it weighs more than the API calls ([td3/decision.md](../td3/decision.md)).
 - The routing rule was built on the same twenty questions it is evaluated on.
 - The prices are those of 2026-12-02, and they can change again.
 
@@ -94,7 +94,7 @@ From the commit history of 11 December 2026 (`git log -- td3 reports/td3.md`):
 
 | Member (GitHub) | Produced | Commits | Checked by |
 |---|---|---|---|
-| Manal Hassan (manalhdev) | data of the day in `td3/`, first version of the configuration table | `1919238`, `ca6b6f9` | |
+| Manal Hassan (manalhdev) | data of the day in `td3/`, first version of the configuration table; analysis (tipping points, Wilson intervals, limits); review of pair A (line 5 recomputed without the script); decision file renamed and annual projection of a known subtotal removed; slides built in Figma and exported, slide 1 completed (cause of the failures, public index); modified case of the day. With AI assistance, declared in [prompts-ai-assistance.md](../prompts-ai-assistance.md) (entry of 2026-12-11) | `1919238`, `ca6b6f9`, `4dd57a2`, `e9ffca4`, `b743235`, `d48d088`, `a77a59a`, `1ac2115` | analysis: pair B, review C still to write |
 | TasB (TazBrks) | costs at the prices of the day, model of the day, real-spend evidence; decision and slide 3; table rerun with the quorum of the day, one call by hand, sources of slide 3 | `874e3d9`, `f6d311f`, `5d2f83b` | Daiki4529, for two costs |
 | Daiki4529 | costs of 120B alone and of the dashboard routing recomputed by hand | `961d51f` | |
 | jul'ia | session report, `td3/README.md`, line 5 of the table and coverage column, README | `60872c4`, `41b47b2`, `d0430db`, `ef8eeda` | |
@@ -115,3 +115,4 @@ Pairs of the session (A costs, B decision, C analysis): <!-- TO FILL -->. Oral: 
 - [td3/traces-day-model.csv](../td3/traces-day-model.csv) / `.jsonl`: 20 **replayed** rows (`nature = replay`, run of 2026-09-25, `cost_native` = 0, OpenRouter `:free`).
 - The questions and the database of `questions-td1.json` / `reference-td1.csv` are the test bench of the course: the reference values exist only there.
 - All the other rows of `traces-td1.csv` used here are real calls of 21 October 2026 (`nature = real`).
+- [td3/modified-case.md](../td3/modified-case.md): the withdrawal of gpt-oss-120b is **simulated** on the stored traces. Every call to gpt-oss-120b is counted as refused (HTTP 404) at cost 0; no new call was made.
