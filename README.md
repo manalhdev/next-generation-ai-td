@@ -113,7 +113,7 @@ Other files come from the course kit (`KIT-README.md`) and stay at the root, whe
 | Preparation | Done, 5/5 models reachable on 2026-10-16 |
 | TD 1 (21 Oct) | 20/20 references equal to the published values; 100 real calls, no access error, 78/100 correct (A 20, B 19, D 14, E 13, C 12); 22 failures explained; five-model summary filled; report in `reports/td1.md` |
 | TD 2 (18 Nov) | `vote_k_sur_n` done; 2-of-3: 15 right, 1 wrong (C09), 4 abstentions, 3-of-5: 15 right, 0 wrong, 5 abstentions; wrong consensus C09 proven on the database; routing rule and simulator adapted; report in `reports/td2.md`; cross-reviews: Tasnim wrote three (two on behalf of Pair A, to be confirmed), Manal Hassan two; no separate review of Pair C by Pair B |
-| TD 3 (11 Dec) | Not started |
+| TD 3 (11 Dec) | Done: configuration table at the prices of 2026-12-02 with the model of the day (8 configurations, `td3/configurations-td3.md`); use case "figure shown to a customer", chosen configuration: routing rule with quorum check, 15 right, 0 wrong, 5 abstentions (`td3/decision-td3.md`); slide 3 and its sources (`td3/slide3.md`, `td3/slide3-sources.md`); two costs recomputed by hand (`td3/verification-couts.md`); report in `reports/td3.md`. Still to add before 13/12: Groq plan screenshots, slides 1 and 2, `td3/analysis.md`, cross-reviews `td3/review-{A,B,C}.md`, `td3/modified-case.md` |
 
 Open items: `td1/crosscheck_lorentejla.py`, cited as the check of C10, C17, C18, is not in the repository yet; three explanations to correct (see `reports/td1.md`, section 4).
 
@@ -128,5 +128,5 @@ Open items: `td1/crosscheck_lorentejla.py`, cited as the check of C10, C17, C18,
   ```
 
 - Data of the day: `td3/day-prices.csv` (Groq Developer prices of 2026-12-02, two of them updated) and `td3/traces-day-model.csv` (model `inclusionai/ling-3.0-flash-sante:free`, 20 replayed rows).
-- Main deliverables: `td3/configurations-td3.md`, `td3/decision.md`, `td3/analysis.md`, `td3/modified-case.md`, `td3/slide3-sources.md`, the reviews `td3/review-{A,B,C}.md`.
-- Final commit handed in on Moodle: tag `td3-final`.
+- Main deliverables: `td3/configurations-td3.md`, `td3/decision-td3.md`, `td3/slide3.md`, `td3/verification-couts.md`, `td3/preuves-prix-depense.md`. The full list, with what is still to add, is in [td3/README.md](td3/README.md).
+- Commit handed in: the full hash recorded in Moodle by 23:59 Paris time on 13/12/2026.
