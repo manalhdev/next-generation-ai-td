@@ -6,7 +6,7 @@ Tasnim (TasB), 11 December 2026. Every figure of slide 3 ([slide3.md](slide3.md)
 
 | Figure on the slide | Value | Source | Where exactly |
 |---|---|---|---|
-| Use case, cost of an error, cost of an abstention | figure shown to a customer | [decision-td3.md](decision-td3.md) | section "Use case" |
+| Use case, cost of an error, cost of an abstention | figure shown to a customer | [decision.md](decision.md) | section "Use case" |
 | First model per family | 20B on period and product list, 120B on age on a date, 20B on age at the order | [../td2/C-routing/routing-rule.md](../td2/C-routing/routing-rule.md) | table "The rule", column "First model" |
 | Check per family | 2-of-3 on period and product list, 3-of-5 on age | same | table "The rule", column "Customer" |
 | Check of a value 0 | row count, then reference query | same | paragraph "A value of 0" |
@@ -41,7 +41,7 @@ Tasnim (TasB), 11 December 2026. Every figure of slide 3 ([slide3.md](slide3.md)
 |---|---|---|---|
 | Volume | 48,000 requests a year | 20 people x 10 requests x 20 days x 12 months | [../methode-cout-en.md](../methode-cout-en.md), step 5 |
 | Share sent to human review | 25 % | 5 abstentions / 20 questions | [configurations-td3.csv](configurations-td3.csv), line 8 |
-| Requests sent to review a year | about 12,000 | 25 % x 48,000 | [decision-td3.md](decision-td3.md) |
+| Requests sent to review a year | about 12,000 | 25 % x 48,000 | [decision.md](decision.md) |
 | Price change of gpt-oss-120b | 0.15 / 0.60, then 0.33 / 0.71 USD per million tokens | kit of 2026-10-05, then 2026-12-02 | [day-prices.csv](day-prices.csv), line 2 |
 
 The 12,000 reviews are a calculation under the stated volume assumption, not a measurement. No annual API figure is given for the chosen configuration: its cost of calls is N/A, and a known subtotal is not projected over a year.

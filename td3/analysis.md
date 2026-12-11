@@ -1,6 +1,6 @@
 # TD 3 — Analysis: tipping point, uncertainty, limits
 
-Session of 11 December 2026, sub-group 1, step 3 (Manal Hassan). Figures read in [configurations-td3.csv](configurations-td3.csv) (`python3 td3/cost_configurations.py`, API equivalent at the prices of 2026-12-02, [day-prices.csv](day-prices.csv)) and [decision-td3.md](decision-td3.md) (use case: a revenue figure shown to a customer; chosen configuration: routing rule, customer use).
+Session of 11 December 2026, sub-group 1, step 3 (Manal Hassan). Figures read in [configurations-td3.csv](configurations-td3.csv) (`python3 td3/cost_configurations.py`, API equivalent at the prices of 2026-12-02, [day-prices.csv](day-prices.csv)) and [decision.md](decision.md) (use case: a revenue figure shown to a customer; chosen configuration: routing rule, customer use).
 
 Notation, per question: E is the cost of an error, A the cost of an abstention (a human review), c the cost of the calls (API equivalent). A total cost per question is `c + (wrong / 20) x E + (no answer / 20) x A`.
 
@@ -26,7 +26,7 @@ Both configurations read the same 20 trace lines of gpt-oss-120b, Cohere and Qwe
 E* = A + 0.004047 USD + (10 Dots calls: N/A)
 ```
 
-Below E*, the 2-of-3 panel is cheaper; above E*, the routing rule is cheaper. `decision-td3.md` states that an error costs more than an abstention: a wrong figure reaches the customer, an abstention goes to a human review. The priced difference, 0.004047 USD for twenty questions, is small next to one human review. Our use case is above the tipping point as soon as one error costs more than one review plus this difference: the recommendation holds.
+Below E*, the 2-of-3 panel is cheaper; above E*, the routing rule is cheaper. `decision.md` states that an error costs more than an abstention: a wrong figure reaches the customer, an abstention goes to a human review. The priced difference, 0.004047 USD for twenty questions, is small next to one human review. Our use case is above the tipping point as soon as one error costs more than one review plus this difference: the recommendation holds.
 
 ### 1.2 Chosen configuration against gpt-oss-120b alone
 
@@ -56,7 +56,7 @@ For 5 of 20: p = 0.25, centre = 0.290, half-width = 0.178, interval 0.112 to 0.4
 
 - gpt-oss-120b alone at 16.1 % wrong answers: its errors cost 0.161 x E per question, against 0.25 x A plus at least 0.001259 USD for the routing rule. 0.161 x E exceeds 0.25 x A as soon as E > 1.55 x A. Unless an error costs less than about one and a half human reviews, the check pays off at the upper bound: the recommendation holds.
 - The routing rule itself at its upper bound: up to 16.1 % wrong answers, so up to 0.161 x E per question. 0 of 20 is an observation of this batch, not a guarantee.
-- No answer at 46.9 %: with the volume hypothesis of `decision-td3.md` (48,000 requests a year), about 22,500 requests would go to human review instead of about 12,000. The cost of the reviews, not the cost of the calls, drives this configuration.
+- No answer at 46.9 %: with the volume hypothesis of `decision.md` (48,000 requests a year), about 22,500 requests would go to human review instead of about 12,000. The cost of the reviews, not the cost of the calls, drives this configuration.
 - 0 of 20 and 1 of 20 have overlapping intervals (0 % to 16.1 % and 0.9 % to 23.6 %): this batch does not show that the routing rule makes fewer errors than the 2-of-3 panel. The recommendation rests on the mechanism seen on C09 (a shared wrong value wins the 2-of-3 panel and not the 3-of-5 quorum) and on the rule that a figure shown to a customer needs a quorum or a deterministic check.
 
 ## 3. Limits
@@ -66,5 +66,5 @@ For 5 of 20: p = 0.25, centre = 0.290, half-width = 0.178, interval 0.112 to 0.4
 - The lines of the model of the day are replayed pilot rows, not calls of the day.
 - Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
 - The cost of the calls of every configuration that calls Cohere, Dots or the model of the day is N/A: no billed route of the exact same model. The tipping points use the known subtotals as lower bounds only, never as totals.
-- E and A are not figures given by a business: `decision-td3.md` gives their order (an error costs more than an abstention), so the tipping points keep A as a symbol.
+- E and A are not figures given by a business: `decision.md` gives their order (an error costs more than an abstention), so the tipping points keep A as a symbol.
 - The routing rule was built and evaluated on the same twenty questions.
