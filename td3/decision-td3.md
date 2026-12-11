@@ -52,9 +52,9 @@ Volume, course hypothesis: 20 people x 10 requests a day x 20 working days x 12 
 | Configuration | Cost per question | Annual API equivalent |
 |---|---|---|
 | Routing rule, dashboard use | 0.000296 USD | about 14 USD |
-| Routing rule, customer use | N/A; 0.001648 USD if Cohere and Dots stay free | about 79 USD **only under that assumption** |
+| Routing rule, customer use | N/A (60/90 calls priced) | N/A: a known subtotal is not projected over a year |
 
-The customer figure is not a measured total: it assumes that Cohere and Dots keep a price of 0. A billed route for either would raise it.
+The customer configuration has no annual figure: its cost of calls is N/A, because Cohere and Dots have no billed route of the exact same model, and a known subtotal is not the cost of the configuration (assignment, Step 1).
 
 **The real cost is human review.** With 5 abstentions out of 20 (25 %), the customer configuration would send about 12,000 requests a year to a person. Even at a few minutes each, that review costs far more than the API calls. This is the main limit of the choice, and the reason to keep the quorum to the families where TD 1 shows errors.
 
