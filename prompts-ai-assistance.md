@@ -126,3 +126,18 @@ suivis et si je peux push ? »
 
 **What was not delegated to the assistant:** SQL, reference values, vote function, routing rule,
 cross-review content, report figures, any git command that writes to the repository.
+
+## 2026-12-11 — TD 3, analysis, review of pair A, slides (Claude Code, Claude Opus 5.5), Manal Hassan
+
+**Prompts (verbatim):** « Manal : l'analyse et le cas du jour […] je dois faire ça », « retire-la toi », « oui », « ok faisons ce qui reste à faire »; for the slides: « on veut faire aussi un support de présentation […] choisis-moi 5 templates sur Figma et une fois que j'aurai choisi tu pourras faire la diapo ».
+
+**What the assistant did:**
+- wrote `td3/analysis.md`: the two tipping points, the Wilson intervals and the reading at the upper bound, from `td3/configurations-td3.csv` and `td3/decision.md`;
+- recomputed line 5 of the table without the script and filled `td3/review-A.md` (pair C reviews pair A); found the rounding of `reports/td3.md` (0.011823 instead of 0.011824) and fixed it;
+- removed from `td3/decision.md` and `td3/slide3-sources.md` the annual projection of a known subtotal (79 USD), which the assignment forbids; renamed `decision-td3.md` to `decision.md`;
+- built the slides in Figma through the Figma connector, from the figures of the repository, and exported `td3/slides/td3-slides.pdf`. Slide 1 (models x questions table) was rebuilt by the sub-group; its 120 cells were checked against the traces.
+
+**Decisions:**
+- Every figure was recomputed from the repository files before it was written; the tipping points keep the cost of an abstention A as a symbol, because the use case gives only the order of the costs.
+- Manal Hassan committed and pushed every change herself.
+

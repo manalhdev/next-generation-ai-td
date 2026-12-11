@@ -19,9 +19,12 @@ The script reads `traces-td1.csv`, `reference-td1.csv`, `questions-td1.json`, `s
 | `td3/cost_configurations.py` | computes the configuration table | 1 |
 | `td3/configurations-td3.csv`, `td3/configurations-td3.md` | configuration table on the data of the day (8 configurations) | 1 |
 | `td3/preuves-prix-depense.md` | price sources, real-spend evidence, counting of reasoning tokens | 1 |
+| `td3/evidence/` | screenshots of the Groq Free plan (members A, B, D), dated 11/12/2026 | 1 |
 | `td3/verification-couts.md`, `td3/verification-couts.xlsx` | two costs of the table recomputed by hand (Daiki4529) | 1 |
-| `td3/decision-td3.md` | use case, cost of an error, configurations compared, chosen configuration and its check | 2 |
+| `td3/decision.md` | use case, cost of an error, configurations compared, chosen configuration and its check | 2 |
 | `td3/slide3.md` | text of slide 3 (recommended configuration) | 2 |
+| `td3/slides/td3-slides.pdf` | the three slides (TD 1, TD 2, TD 3) and a title page, exported from Figma | 2 |
+| `td3/analysis.md` | tipping point, Wilson intervals, limits | 3 |
 | `td3/slide3-sources.md` | each figure of slide 3 linked to its evidence | 6 |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | cross-review: C reviews A (one cost line), A reviews B (the decision), B reviews C (the tipping point) | 4 |
 
@@ -29,10 +32,7 @@ Still to add (not in the repository at this commit):
 
 | File | Step |
 |---|---|
-| `td3/evidence/`: screenshots of the Groq Free plan of the keys used | 1 (proof of the real spend of 0 on Groq) |
-| slides 1 and 2 | 2 |
-| `td3/analysis.md`: tipping point, Wilson interval, limits | 3 |
-| findings and fixes in `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` (each file already says what to recompute) | 4 |
+| findings and fixes in `td3/review-B.md` and `td3/review-C.md` (each file already says what to recompute) | 4 |
 | `td3/modified-case.md` and its table | 5 |
 
 ## One call computed by hand (prices of the day, 2026-12-02)

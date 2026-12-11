@@ -35,6 +35,14 @@ Tasnim (TasB), 11 December 2026. Every figure of slide 3 ([slide3.md](slide3.md)
 | One call checked by hand | 0.000591 USD (120B on C09) | [README.md](README.md) | section "One call computed by hand" |
 | Two totals checked by hand | 0.007776 USD (120B alone), 0.005921 USD (routing) | [verification-couts.md](verification-couts.md) | section "Comparison" (Jonas) |
 
+## Tipping point and interval
+
+| Figure on the slide | Value | Calculation | Source |
+|---|---|---|---|
+| Tipping point against the 2-of-3 panel | an error must cost more than one human review, plus 0.004 USD | E* = A + (0.032950 - 0.028903) = A + 0.004047 USD, plus the 10 unpriced Dots calls | [analysis.md](analysis.md), section 1.1; [configurations-td3.csv](configurations-td3.csv), lines 4 and 8 |
+| 95 % interval of the wrong answers, 0 of 20 | 0 % to 16.1 % | Wilson, n = 20, z = 1.96 | [analysis.md](analysis.md), section 2 |
+| Reading at the upper bound | the check pays off if an error costs more than 1.55 reviews | 0.161 x E > 0.25 x A, so E > 1.55 x A | [analysis.md](analysis.md), section 2 |
+
 ## Annual projection and limits
 
 | Figure on the slide | Value | Calculation | Source |
