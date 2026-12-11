@@ -116,3 +116,17 @@ Other files come from the course kit (`KIT-README.md`) and stay at the root, whe
 | TD 3 (11 Dec) | Not started |
 
 Open items: `td1/crosscheck_lorentejla.py`, cited as the check of C10, C17, C18, is not in the repository yet; three explanations to correct (see `reports/td1.md`, section 4).
+
+
+## TD 3 — Quantifying and deciding (11/12/2026)
+
+- Folder: [td3/](td3/README.md). Report: [reports/td3.md](reports/td3.md).
+- Rebuild the configuration table from the root of a fresh clone, with no key and no network:
+
+  ```bash
+  python3 td3/cost_configurations.py
+  ```
+
+- Data of the day: `td3/day-prices.csv` (Groq Developer prices of 2026-12-02, two of them updated) and `td3/traces-day-model.csv` (model `inclusionai/ling-3.0-flash-sante:free`, 20 replayed rows).
+- Main deliverables: `td3/configurations-td3.md`, `td3/decision.md`, `td3/analysis.md`, `td3/modified-case.md`, `td3/slide3-sources.md`, the reviews `td3/review-{A,B,C}.md`.
+- Final commit handed in on Moodle: tag `td3-final`.
