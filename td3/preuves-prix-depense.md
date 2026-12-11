@@ -40,6 +40,14 @@ Consequence for the cost: output tokens = `tokens_completion`, and `tokens_reaso
 
 Qwen (`reasoning_effort` none) and the OpenRouter routes (reasoning disabled) report no reasoning tokens.
 
-## Still to add
+## Groq plan screenshots (11 December 2026)
 
-- [ ] Screenshots of the Groq plan of the accounts of members A, B and D, dated 11 December 2026, in `td3/evidence/`.
+| Member | Model of TD 1 | Screenshot | What it shows |
+|---|---|---|---|
+| A, Axel | gpt-oss-120b | [groq-plan-A-axel-2026-12-11.png](evidence/groq-plan-A-axel-2026-12-11.png) | Billing > Plans: Free, $0, "Current Plan"; no date on the screen, taken on 11 December 2026 |
+| B, Ines | gpt-oss-20b | [groq-plan-B-ines-2026-12-11.jpg](evidence/groq-plan-B-ines-2026-12-11.jpg) | Billing > Plans: Free, $0, "Current Plan"; clock 15:27, 11/12/2026 |
+| D, Marie | qwen3.8-27b | [groq-plan-D-marie-2026-12-11.jpg](evidence/groq-plan-D-marie-2026-12-11.jpg) | Billing > Plans: Free, $0, "Current Plan"; clock 15:26, 11/12/2026 |
+
+- [x] Screenshots of the Groq plan of the accounts of members A, B and D, dated 11 December 2026, in `td3/evidence/`.
+
+Each screenshot shows the plan on 11 December, not on 21 October, the day of the calls. No upgrade to Developer was possible in between without a payment method, and on two of the accounts Groq shows that Developer upgrades are temporarily unavailable.
