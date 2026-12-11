@@ -30,13 +30,15 @@ The second one replays the modified case of the day (gpt-oss-120b withdrawn) wit
 | `td3/analysis.md` | tipping point, Wilson intervals, limits | 3 |
 | `td3/slide3-sources.md` | each figure of slide 3 linked to its evidence | 6 |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | cross-review: C reviews A (one cost line), A reviews B (the decision), B reviews C (the tipping point) | 4 |
+| `td3/review-A-2.md` | second check of pair A's table (gpt-oss-120b alone) by Marie (pair B), sent by message | 4 |
 | `td3/modified-case.md`, `td3/modified-case-table.csv`, `td3/modified_case.py` | modified case of the day: gpt-oss-120b withdrawn, new table, new decision, difference explained | 5 |
 
 Still to add (not in the repository at this commit):
 
 | File | Step |
 |---|---|
-| findings and fixes in `td3/review-B.md` and `td3/review-C.md` (each file already says what to recompute) | 4 |
+| `td3/review-C.md`: pair B recomputes the tipping point of pair C (the file already says what to recompute) | 4 |
+| fixes asked by `td3/review-B.md` in `td3/decision.md`: cost of an error and of an abstention in USD, total cost per question | 2 |
 
 ## One call computed by hand (prices of the day, 2026-12-02)
 
