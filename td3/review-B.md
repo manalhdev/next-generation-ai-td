@@ -4,7 +4,7 @@ TD 3, 11 December 2026. Statement, Step 4: pair A recomputes one decision of pai
 
 | | |
 |---|---|
-| Work reviewed | `td3/decision-td3.md`, `td3/slide3.md` (pair B: <!-- names -->) |
+| Work reviewed | `td3/decision.md`, `td3/slide3.md` (pair B: <!-- names -->) |
 | Reviewers (pair A) | <!-- names and GitHub accounts --> |
 | Commit before the review | <!-- short hash --> |
 | Commit after the fixes | <!-- short hash --> |
@@ -17,16 +17,16 @@ We recomputed the decision for the use case "figure shown to a customer": the ou
 2. Read the result of that quorum in the vote table of TD 2 (`td2/C-routing/vote-td2.md`), and compare each delivered value with `reference-td1.csv`.
 3. Count correct, no answer and wrong per family, then in total.
 4. Check the statement's rule: a figure shown to a customer needs a quorum or a deterministic check, for the fallback model too.
-5. Check that `decision-td3.md` gives the cost of an error and the cost of an abstention in USD, with their origin, and the total cost per question of at least three configurations: calls per question + (wrong / 20) x cost of an error + (no answer / 20) x cost of an abstention.
+5. Check that `decision.md` gives the cost of an error and the cost of an abstention in USD, with their origin, and the total cost per question of at least three configurations: calls per question + (wrong / 20) x cost of an error + (no answer / 20) x cost of an abstention.
 
-| Family | Questions | Correct / no answer / wrong in `decision-td3.md` | Recomputed | Equal? |
+| Family | Questions | Correct / no answer / wrong in `decision.md` | Recomputed | Equal? |
 |---|---|---|---|---|
 | F1 period, F3 product list | 10 | 10 / 0 / 0 | | |
 | F2 age on a date | 8 | 4 / 4 / 0 | | |
 | F2b age at the order | 2 | 1 / 1 / 0 | | |
 | Total | 20 | 15 / 5 / 0 | | |
 
-| Check | Present in `decision-td3.md`? |
+| Check | Present in `decision.md`? |
 |---|---|
 | Cost of an error in USD, with its origin | |
 | Cost of an abstention in USD, with its origin | |
