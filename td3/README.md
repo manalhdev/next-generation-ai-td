@@ -38,8 +38,6 @@ Still to add (not in the repository at this commit):
 | File | Step |
 |---|---|
 | `td3/review-C.md`: pair B recomputes the tipping point of pair C (the file already says what to recompute) | 4 |
-| fixes asked by `td3/review-B.md` in `td3/decision.md`: cost of an error and of an abstention in USD, total cost per question | 2 |
-
 ## One call computed by hand (prices of the day, 2026-12-02)
 
 Formula (Lecture 3, slide 23): `cost = (input tokens x input price + output tokens x output price) / 1,000,000`, prices in USD excl. tax per million tokens. Output tokens = `tokens_completion` (the reasoning tokens are already inside it on Groq, `td3/preuves-prix-depense.md` section 3).

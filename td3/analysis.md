@@ -66,5 +66,5 @@ For 5 of 20: p = 0.25, centre = 0.290, half-width = 0.178, interval 0.112 to 0.4
 - The lines of the model of the day are replayed pilot rows, not calls of the day.
 - Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
 - The cost of the calls of every configuration that calls Cohere, Dots or the model of the day is N/A: no billed route of the exact same model. The tipping points use the known subtotals as lower bounds only, never as totals.
-- E and A are not figures given by a business: `decision.md` gives their order (an error costs more than an abstention), so the tipping points keep A as a symbol.
+- E and A are not figures given by a business: `decision.md` states them as assumptions (A = 3.63 USD, E = 20 x A = 72.60 USD). The tipping points above keep A as a symbol, so they hold whatever the amounts; with these, E* is about 3.63 USD (section 1.1) and p* about 1.25 % (section 1.2).
 - The routing rule was built and evaluated on the same twenty questions.
