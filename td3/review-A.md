@@ -38,4 +38,4 @@ The known subtotal of line 5, the 2-of-3 quorum of the day (120B, 20B, model of 
 
 - `reports/td3.md`: fixed by Julia in `c43f6dc` (15:34), at the same time as this review: the report now gives 0.011824 and 20 / 0 / 0 without "to confirm".
 - Hand-edited CSV: fixed by pair A in `5d2f83b`, before this review; checked here from a fresh copy.
-- `td3/evidence/`: not fixed at this commit. Pair A adds the dated screenshots of the Groq Free plan, or the real spend of the Groq calls becomes N/A in the table.
+- `td3/evidence/`: fixed by pair A in `8c23b31` (15:35): screenshots of the Groq Free plan of the accounts A, B and D, taken on 11 December 2026 and listed in `td3/preuves-prix-depense.md`. They show the plan of that day; the calls date from 21 October 2026.
