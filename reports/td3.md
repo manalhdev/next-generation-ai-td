@@ -95,12 +95,15 @@ From the commit history of 11 December 2026 (`git log -- td3 reports/td3.md`):
 | Member (GitHub) | Produced | Commits | Checked by |
 |---|---|---|---|
 | Manal Hassan (manalhdev) | data of the day in `td3/`, first version of the configuration table; analysis (tipping points, Wilson intervals, limits); review of pair A (line 5 recomputed without the script); decision file renamed and annual projection of a known subtotal removed; slides built in Figma and exported, slide 1 completed (cause of the failures, public index); modified case of the day. With AI assistance, declared in [prompts-ai-assistance.md](../prompts-ai-assistance.md) (entry of 2026-12-11) | `1919238`, `ca6b6f9`, `4dd57a2`, `e9ffca4`, `b743235`, `d48d088`, `a77a59a`, `1ac2115` | analysis: pair B, review C still to write |
-| TasB (TazBrks) | costs at the prices of the day, model of the day, real-spend evidence; decision and slide 3; table rerun with the quorum of the day, one call by hand, sources of slide 3 | `874e3d9`, `f6d311f`, `5d2f83b` | Daiki4529, for two costs |
+| TasB (TazBrks) | costs at the prices of the day, model of the day, real-spend evidence with the Groq Free plan screenshots, dated correction of `td2/C-routing/routing-rule.md`; table rerun with the quorum of the day, one call by hand, sources of slide 3; quorum of the day added to the decision | `874e3d9`, `5d2f83b`, `e33101d`, `8c23b31` | Daiki4529, for two costs; manalhdev, review of pair A |
 | Daiki4529 | costs of 120B alone and of the dashboard routing recomputed by hand | `961d51f` | |
 | jul'ia | session report, `td3/README.md`, line 5 of the table and coverage column, README | `60872c4`, `41b47b2`, `d0430db`, `ef8eeda` | |
-| axel12334556, ines729, Marieseka, lorentejla | <!-- TO FILL: what each one did, with the file or commit --> | | |
+| ines729 (Ines) | decision and slide 3: use case, cost of an error, chosen configuration (`td3/decision.md`), text of slide 3 (`td3/slide3.md`), pushed from TasB's account; Groq Free plan screenshot of account B | `f6d311f`, `8c23b31` | |
+| axel12334556 (Axel) | slide 1, the models compared (completed by manalhdev); Groq Free plan screenshot of account A | `4d6f740`, `8c23b31` | |
+| Marieseka (Marie) | slide 2, the quorum and the wrong consensus C09; Groq Free plan screenshot of account D | `a77a59a`, `8c23b31` | |
+| lorentejla (jul'ia) | `td1/crosscheck_lorentejla.py` (open item of TD 1); this report, `td3/README.md`, README; files of the cross-reviews; final commit and hand-in | `6f3ef40`, `ff91937`, `96df558` | |
 
-Pairs of the session (A costs, B decision, C analysis): <!-- TO FILL -->. Oral: assessment <!-- A/B/C -->.
+Pairs of the session: A, costs (TasB, Daiki4529); B, decision and slides (ines729, axel12334556, Marieseka); C, analysis and report (manalhdev, lorentejla). Oral: assessment <!-- A/B/C -->.
 
 ## 8. Next steps
 

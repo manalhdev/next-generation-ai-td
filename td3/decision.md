@@ -17,6 +17,7 @@ So the configuration must deliver **no silent wrong value**, even at the price o
 | gpt-oss-20b alone (cheapest) | 19 / 0 / 1 (C02) | 20 | 0.004047 USD | 0.000202 USD | 0 |
 | gpt-oss-120b alone (best) | 20 / 0 / 0 | 20 | 0.007776 USD | 0.000389 USD | 0 |
 | 2-of-3 quorum (120B, Cohere, Qwen) | 15 / 4 / 1 (C09) | 60 | N/A: 40/60 calls priced, subtotal 0.028903 USD | N/A | 0 |
+| 2-of-3 quorum of the day (120B, 20B, model of the day) | 20 / 0 / 0 | 60 | N/A: 40/60 calls priced, subtotal 0.011824 USD | N/A | 0 for the 40 real calls; the 20 replayed rows are not consumption of the day |
 | 3-of-5 quorum (five models) | 15 / 5 / 0 | 100 | N/A: 60/100 calls priced, subtotal 0.032950 USD | N/A | 0 |
 | Routing rule, dashboard use (first model only) | 20 / 0 / 0 | 20 | 0.005921 USD | 0.000296 USD | 0 |
 | **Routing rule, customer use (first model + quorum)** | **15 / 5 / 0** | **90** | **N/A: 60/90 calls priced, subtotal 0.032950 USD** | **N/A** | **0** |
@@ -42,6 +43,7 @@ Plus, for any delivered value of 0: `COUNT(*)` of the rows kept by the filter, t
 2. **gpt-oss-120b alone was 20/20, on one run of 20 questions.** Without a check, its first silent error reaches the customer. Its 20/20 is not a guarantee.
 3. **The 2-of-3 panel is not enough on age questions.** On C09, Cohere and Qwen both returned 0 (reference 487980): the panel delivered a wrong consensus (`td2/B-consensus/`). The chosen configuration uses 3-of-5 on F2 and F2b, which abstained on C09.
 4. **The chosen configuration delivered 0 wrong values out of 20.** Its 5 abstentions go to human review instead of reaching the customer.
+5. **The 2-of-3 quorum of the day is not chosen, although it has 20 / 0 / 0.** Its third member, the model of the day, is judged on 20 replayed pilot rows of 2026-09-25 (`td3/traces-day-model.csv`, `nature = replay`), not on calls of the day, and on its own it is wrong on C18 and C19. Its cost is N/A (no billed route). A decision for customer figures is not based on a member that has never been called on the day; the quorum of the day stays a candidate to measure with real calls.
 
 **What it costs.** The API-equivalent total is N/A, because Cohere and Dots have no billed price. The priced part (20B, 120B, Qwen) is 0.032950 USD for the 20 questions, 60 of 90 calls: about 5.6 times the dashboard routing (0.005921 USD). Qwen alone accounts for 0.021126 USD of it (4.00 USD per million output tokens), because it sits in both quorums.
 
