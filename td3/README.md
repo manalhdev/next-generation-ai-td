@@ -6,9 +6,12 @@ Session of Friday 11 December 2026, sub-group 1. Statement: [enonce-td3-en.md](.
 
 ```bash
 python3 td3/cost_configurations.py
+python3 td3/modified_case.py
 ```
 
-The script reads `traces-td1.csv`, `reference-td1.csv`, `questions-td1.json`, `skeleton-multi-llm-en.py` (our `vote_k_sur_n` of TD 2), `td3/day-prices.csv` and `td3/traces-day-model.csv`. It writes `td3/configurations-td3.csv` and `td3/configurations-td3.md` and prints the table.
+The first script reads `traces-td1.csv`, `reference-td1.csv`, `questions-td1.json`, `skeleton-multi-llm-en.py` (our `vote_k_sur_n` of TD 2), `td3/day-prices.csv` and `td3/traces-day-model.csv`. It writes `td3/configurations-td3.csv` and `td3/configurations-td3.md` and prints the table.
+
+The second one replays the modified case of the day (gpt-oss-120b withdrawn) with the same functions: every call to gpt-oss-120b is refused (HTTP 404), counted as an access failure at cost 0. It writes `td3/modified-case-table.csv` and prints the new table.
 
 ## Where each file is
 
@@ -27,13 +30,13 @@ The script reads `traces-td1.csv`, `reference-td1.csv`, `questions-td1.json`, `s
 | `td3/analysis.md` | tipping point, Wilson intervals, limits | 3 |
 | `td3/slide3-sources.md` | each figure of slide 3 linked to its evidence | 6 |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | cross-review: C reviews A (one cost line), A reviews B (the decision), B reviews C (the tipping point) | 4 |
+| `td3/modified-case.md`, `td3/modified-case-table.csv`, `td3/modified_case.py` | modified case of the day: gpt-oss-120b withdrawn, new table, new decision, difference explained | 5 |
 
 Still to add (not in the repository at this commit):
 
 | File | Step |
 |---|---|
 | findings and fixes in `td3/review-B.md` and `td3/review-C.md` (each file already says what to recompute) | 4 |
-| `td3/modified-case.md` and its table | 5 |
 
 ## One call computed by hand (prices of the day, 2026-12-02)
 
