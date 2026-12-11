@@ -19,6 +19,6 @@
 | Chosen configuration | N/A — 60/90 calls priced, subtotal 0.0330 USD for 20 questions (Cohere, Dots: no billed route) | 0 (free plans, `td3/preuves-prix-depense.md`) |
 | For comparison: routing without check | 0.000296 USD per question | 0 |
 
-48,000 requests a year: about 79 USD only if Cohere and Dots stay free.
+Annual cost of the chosen configuration: N/A. A known subtotal (60/90 calls priced) is not projected over a year (`td3/decision.md`). For comparison, the routing without check costs about 14 USD for 48,000 requests a year.
 
-**What our work does not cover.** 20 questions and one run: no general error rate, no guarantee from the quorum. Human review of 25 % of requests (about 12,000 a year) is not costed and dominates the bill. Prices change (gpt-oss-120b: 0.15 / 0.60 in October, 0.33 / 0.71 on 2026-12-02).
+**What our work does not cover.** 20 questions and one run: no general error rate, no guarantee from the quorum. Human review of 25 % of requests (about 12,000 of 48,000 a year) is not costed and dominates the bill. Prices change (gpt-oss-120b: 0.15 / 0.60 in October, 0.33 / 0.71 on 2026-12-02).
