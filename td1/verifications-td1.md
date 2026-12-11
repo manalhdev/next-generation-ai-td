@@ -7,7 +7,7 @@ The twenty queries themselves are in `reference-td1.csv` and, readable, in `td1/
 Each value must come from the member's own SQL query, run on `data/boutique.sqlite`, and be checked by
 another member with a different method. The published values are used only to compare.
 
-**17/20 complete** (own query, correct value, peer check done).
+**20/20 complete** (own query, correct value, peer check done).
 
 | Case | Written by | Our value | Published | Equal | Checked by | Check method | Status |
 |---|---|---|---|---|---|---|---|
@@ -20,15 +20,15 @@ another member with a different method. The published values are used only to co
 | C07 | ines729 | 13970 | 13970 | yes | Daiki4529 | Daiki4529: independent Python on CSV, no SQL (td1/crosscheck_c03_c06_c07.py), equal | complete |
 | C08 | lorentejla | 605580 | 605580 | yes | axel12334556 | self: Python on CSV (date arithmetic) + per-customer totals summed by hand; peer-checked by axel12334556: 2nd SQL (birth-date interval) + Python on CSV, identical | complete |
 | C09 | lorentejla | 487980 | 487980 | yes | axel12334556 | self: Python on CSV (date arithmetic) + per-customer totals summed by hand; peer-checked by axel12334556: 2nd SQL (birth-date interval) + Python on CSV, identical | complete |
-| C10 | manalhdev | 558980 | 558980 | yes | lorentejla | lorentejla: SQL re-run read-only = 558980 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 558980, equal | check script missing from the repository: td1/crosscheck_lorentejla.py |
+| C10 | manalhdev | 558980 | 558980 | yes | lorentejla | lorentejla: SQL re-run read-only = 558980 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 558980, equal | complete |
 | C11 | lorentejla | 446690 | 446690 | yes | axel12334556 | self: Python on CSV (date arithmetic) + per-customer totals summed by hand; peer-checked by axel12334556: 2nd SQL (birth-date interval) + Python on CSV, identical | complete |
 | C12 | Marieseka | 1666490 | 1666490 | yes | ines729 | query by Marieseka (first committed as td1/c12.sql, now in td1/queries-td1.sql); ines729: independent Python on CSV, no SQL (td1/crosscheck_ines.py, run on her Windows PC 2026-10-21), equal | complete |
 | C13 | axel12334556 | 107740 | 107740 | yes | TasB | axel12334556: self-check 2nd SQL + Python on CSV; TasB: own SQL + independent Python on CSV (refs_TasB.py), equal | complete |
 | C14 | axel12334556 | 0 | 0 | yes | TasB | axel12334556: self-check 2nd SQL + Python on CSV; TasB: own SQL + independent Python on CSV (refs_TasB.py), equal | complete |
 | C15 | TasB | 168680 | 168680 | yes | manalhdev | TasB: self-check Python on CSV; manalhdev: independent Python on CSV, no SQL (td1/crosscheck_manal.py), equal | complete |
 | C16 | TasB | 376740 | 376740 | yes | manalhdev | TasB: self-check Python on CSV; manalhdev: independent Python on CSV, no SQL (td1/crosscheck_manal.py), equal | complete |
-| C17 | manalhdev | 258180 | 258180 | yes | lorentejla | lorentejla: SQL re-run read-only = 258180 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 258180, equal | check script missing from the repository: td1/crosscheck_lorentejla.py |
-| C18 | manalhdev | 62480 | 62480 | yes | lorentejla | lorentejla: SQL re-run read-only = 62480 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 62480, equal | check script missing from the repository: td1/crosscheck_lorentejla.py |
+| C17 | manalhdev | 258180 | 258180 | yes | lorentejla | lorentejla: SQL re-run read-only = 258180 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 258180, equal | complete |
+| C18 | manalhdev | 62480 | 62480 | yes | lorentejla | lorentejla: SQL re-run read-only = 62480 + independent Python on CSV, no SQL (td1/crosscheck_lorentejla.py) = 62480, equal | complete |
 | C19 | TasB | 1990 | 1990 | yes | manalhdev | TasB: self-check Python on CSV; manalhdev: independent Python on CSV, no SQL (td1/crosscheck_manal.py), equal | complete |
 | C20 | Daiki4529 | 1106090 | 1106090 | yes | Marieseka | query by Daiki4529 (first committed as td1/c20.sql, now in td1/queries-td1.sql); Marieseka: independent Python on CSV, no SQL (td1/crosscheck_marie.py, run on her PC 2026-10-21), equal | complete |
 
@@ -42,7 +42,7 @@ another member with a different method. The published values are used only to co
 | `td1/crosscheck_c03_c06_c07.py` | Daiki4529 | Daiki4529 | C03, C06, C07 (ines729): Python on CSV, no SQL | present |
 | `td1/crosscheck_ines.py` | manalhdev (AI-assisted) | ines729 | C01, C05, C12 (Marieseka): Python on CSV, no SQL | present |
 | `td1/crosscheck_marie.py` | manalhdev (AI-assisted) | Marieseka | C04, C20 (Daiki4529): Python on CSV, no SQL | present |
-| `td1/crosscheck_lorentejla.py` | lorentejla | lorentejla | C10, C17, C18 (manalhdev): SQL re-run + Python on CSV | **not in the repository yet** |
+| `td1/crosscheck_lorentejla.py` | lorentejla | lorentejla | C10, C17, C18 (manalhdev): SQL re-run + Python on CSV | present |
 | `tools/compare_references.py` | manalhdev | anyone | runs the twenty queries, compares with the published values | present |
 
 ## Replay
@@ -57,6 +57,4 @@ python3 td1/crosscheck_manal.py                   # each check script prints OK 
 
 ## Still to do
 
-- C10: lorentejla commits `td1/crosscheck_lorentejla.py`
-- C17: lorentejla commits `td1/crosscheck_lorentejla.py`
-- C18: lorentejla commits `td1/crosscheck_lorentejla.py`
+- nothing
