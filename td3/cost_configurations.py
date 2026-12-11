@@ -1,20 +1,22 @@
-"""TD 3 step 1: the configuration table, from the stored TD 1 traces.
+"""TD 3 step 1: the configuration table, from the stored traces.
 
 Usage (from the repository root):  python3 td3/cost_configurations.py
-Reads traces-td1.csv (100 real calls of 21 October 2026), reference-td1.csv and
-questions-td1.json. No network, no key. Writes td3/configurations-td3.csv and
-prints the same table in Markdown.
+Reads traces-td1.csv (100 real calls of 21 October 2026), td3/traces-day-model.csv
+(model of the day, replayed rows), reference-td1.csv, questions-td1.json and
+td3/day-prices.csv. No network, no key. Writes td3/configurations-td3.csv and
+td3/configurations-td3.md.
 
-Two cost columns that never mix:
-  - api_equivalent_usd: tokens x dated price of a billed route of the EXACT same model
-    (methode-cout-en.md, Groq Developer prices checked on 2026-10-05);
-  - real_spend: what the sub-group paid; 0 only with dated evidence of the free plan
-    (screenshots of the plans), never derived from an empty cost_native field.
-If one call of a configuration has no price, the total is N/A: the known subtotal and
-the coverage (priced calls / all calls) are given, labelled as such.
+Cost columns that never mix:
+  - api_day_usd: tokens x Groq Developer price of the day (2026-12-02, td3/day-prices.csv);
+  - api_kit_usd: the same tokens x kit price (2026-10-05, methode-cout-en.md), for comparison;
+  - real_spend: what the sub-group paid, from the trace evidence and the plans used
+    (td3/preuves-prix-depense.md), never derived from an empty cost_native field.
+If one call of a configuration has no price for the exact same model, its total is N/A:
+the known subtotal and the coverage (priced calls / all calls) are given, labelled as such.
 
-Assumption: Groq counts reasoning tokens inside tokens_completion, so tokens_reasoning
-is information only and is not added (methode-cout-en.md, step 1).
+Reasoning tokens are counted inside tokens_completion by Groq (td3/preuves-prix-depense.md,
+section 3), so tokens_reasoning is information only and is not added.
+A replayed row keeps the counters of its pilot run: it is not consumption of the day.
 """
 import csv
 import importlib.util
@@ -24,23 +26,36 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "td3" / "configurations-td3.csv"
-
-# USD excl. tax per million tokens, Groq Developer route, checked 2026-10-05 (methode-cout-en.md, step 2).
-PRICES = {
-    "openai/gpt-oss-120b": (0.15, 0.60),
-    "openai/gpt-oss-20b": (0.075, 0.30),
-    "qwen/qwen3.8-27b": (0.80, 4.00),
-    # cohere/north-mini-code:free and dots-studio/dots-3-note-preview:free: no billed route of the
-    # exact same model documented -> N/A (methode-cout-en.md, step 2).
-}
-PRICE_SOURCE = "Groq Developer, console.groq.com/docs/models, checked 2026-10-05 (methode-cout-en.md)"
+TD3 = ROOT / "td3"
 
 M120, M20, QWEN = "openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"
 COHERE, DOTS = "cohere/north-mini-code:free", "dots-studio/dots-3-note-preview:free"
-PROVIDER = {M120: "groq", M20: "groq", QWEN: "groq", COHERE: "openrouter", DOTS: "openrouter"}
+DAY = "inclusionai/ling-3.0-flash-sante:free"
+PROVIDER = {M120: "groq", M20: "groq", QWEN: "groq", COHERE: "openrouter", DOTS: "openrouter", DAY: "openrouter"}
 PANEL_3 = [M120, COHERE, QWEN]          # fixed panel of atelier-vote.py
 PANEL_5 = [M120, COHERE, QWEN, M20, DOTS]
+
+
+def number(text):
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_prices():
+    """{model: {"day": (in, out) or None, "kit": (in, out) or None}} from td3/day-prices.csv."""
+    prices, dates = {}, {}
+    for r in csv.DictReader(open(TD3 / "day-prices.csv", encoding="utf-8")):
+        day = (number(r["input_usd_per_million"]), number(r["output_usd_per_million"]))
+        kit = (number(r["kit_input_usd_per_million"]), number(r["kit_output_usd_per_million"]))
+        prices[r["model_id"]] = {"day": day if None not in day else None,
+                                 "kit": kit if None not in kit else None}
+        if None not in day:
+            dates["day"] = r["price_date"]
+        if None not in kit:
+            dates["kit"] = r["kit_price_date"]
+    return prices, dates
 
 
 def load_vote():
@@ -52,9 +67,8 @@ def load_vote():
     return lambda proposals, k: module.Orchestrateur.vote_k_sur_n(None, proposals, k)
 
 
-def family(question_type: str) -> str:
-    """Routing family of td2/C-routing/routing-rule.md: any age-on-a-date question is F2,
-    age at the order is F2b, everything else (period, product list) is F1/F3."""
+def family(question_type):
+    """Routing family of td2/C-routing/routing-rule.md."""
     if "age on a reference date" in question_type:
         return "F2"
     if "age at the time of the order" in question_type:
@@ -63,7 +77,9 @@ def family(question_type: str) -> str:
 
 
 def main():
+    prices, dates = load_prices()
     rows = [r for r in csv.DictReader(open(ROOT / "traces-td1.csv", encoding="utf-8")) if r["nature"] == "real"]
+    rows += list(csv.DictReader(open(TD3 / "traces-day-model.csv", encoding="utf-8")))
     refs = {r["case_id"]: int(r["revenue_cents"]) for r in csv.DictReader(open(ROOT / "reference-td1.csv", encoding="utf-8"))}
     questions = json.load(open(ROOT / "questions-td1.json", encoding="utf-8"))["questions"]
     fam = {q["id"]: family(q["type"]) for q in questions}
@@ -77,11 +93,8 @@ def main():
     for key in calls:
         calls[key].sort(key=lambda r: int(r["attempts"] or 1))
 
-    def last(model, case):
-        return calls[(model, case)][-1]
-
     def value(model, case):
-        r = last(model, case)
+        r = calls[(model, case)][-1]
         return int(r["value"]) if r["verdict"] in {"correct", "incorrect"} and r["value"] != "" else None
 
     def proposals(models, case):
@@ -93,7 +106,7 @@ def main():
         return out
 
     def outcome(delivered, case):
-        """correct / incorrect / abstention / error, compared with the reference AFTER the decision."""
+        """Compared with the reference AFTER the decision."""
         if delivered == "abstain":
             return "abstention"
         if delivered is None:
@@ -104,8 +117,9 @@ def main():
 
     def add(name, plan):
         """plan: {case: (models called, delivered value or 'abstain')}."""
-        n_calls = priced = tin = tout = 0
-        usd = 0.0
+        n_calls = 0
+        natures = set()
+        cost = {"day": [0, 0.0, 0, 0], "kit": [0, 0.0, 0, 0]}   # priced calls, usd, input, output
         counts = {"correct": 0, "incorrect": 0, "abstention": 0, "error": 0}
         wrong = []
         for case, (models, delivered) in plan.items():
@@ -116,15 +130,33 @@ def main():
             for m in models:
                 for r in calls[(m, case)]:
                     n_calls += 1
-                    if m in PRICES and r["tokens_prompt"] != "" and r["tokens_completion"] != "":
-                        i, o_ = int(r["tokens_prompt"]), int(r["tokens_completion"])
-                        priced += 1
-                        tin += i
-                        tout += o_
-                        usd += (i * PRICES[m][0] + o_ * PRICES[m][1]) / 1e6
-        complete = priced == n_calls
+                    natures.add(r["nature"])
+                    if r["tokens_prompt"] == "" or r["tokens_completion"] == "":
+                        continue
+                    i, o_ = int(r["tokens_prompt"]), int(r["tokens_completion"])
+                    for which in ("day", "kit"):
+                        p = prices.get(m, {}).get(which)
+                        if p:
+                            c = cost[which]
+                            c[0] += 1
+                            c[1] += (i * p[0] + o_ * p[1]) / 1e6
+                            c[2] += i
+                            c[3] += o_
+
+        def total(which):
+            priced, usd = cost[which][0], cost[which][1]
+            if priced == 0:
+                return "N/A", "N/A", "no billed route of the exact same model"
+            if priced == n_calls:
+                return f"{usd:.6f}", f"{usd / len(plan):.6f}", ""
+            return "N/A", "N/A", f"{usd:.6f} ({priced}/{n_calls} calls priced; subtotal, not the total)"
+
+        day_total, day_per_q, day_sub = total("day")
+        kit_total, kit_per_q, kit_sub = total("kit")
+        replay = natures == {"replay"}
         configs.append({
             "configuration": name,
+            "nature": "/".join(sorted(natures)),
             "cases": len(plan),
             "correct": counts["correct"],
             "abstentions": counts["abstention"],
@@ -132,21 +164,23 @@ def main():
             "errors": counts["error"],
             "wrong_cases": " ".join(wrong),
             "calls_incl_retries": n_calls,
-            "priced_calls": f"{priced}/{n_calls}",
-            "input_tokens_priced": tin,
-            "output_tokens_priced": tout,
-            "api_equivalent_usd": f"{usd:.6f}" if complete else "N/A",
-            "known_subtotal_usd": "" if complete else f"{usd:.6f} (subtotal of {priced}/{n_calls} calls, not the total)",
-            "api_usd_per_question": f"{usd / len(plan):.6f}" if complete else "N/A",
-            "real_spend": "0 USD: Groq Free plan and OpenRouter :free routes (dated evidence to attach); cost_native left empty when absent",
-            "price_source": PRICE_SOURCE,
+            "input_tokens": sum(int(r["tokens_prompt"] or 0) for (m, c), rs in calls.items()
+                                for r in rs if c in plan and m in plan[c][0]),
+            "output_tokens": sum(int(r["tokens_completion"] or 0) for (m, c), rs in calls.items()
+                                 for r in rs if c in plan and m in plan[c][0]),
+            "api_day_usd": day_total,
+            "api_day_usd_per_question": day_per_q,
+            "api_day_known_subtotal": day_sub,
+            "api_kit_usd": kit_total,
+            "api_kit_known_subtotal": kit_sub,
+            "real_spend": ("not consumption of the day (replayed pilot counters)" if replay else
+                           "0 USD (Groq Free plan, OpenRouter :free routes with cost_native 0; td3/preuves-prix-depense.md)"),
+            "price_source": f"Groq Developer {dates['day']} and kit {dates['kit']}, td3/day-prices.csv",
         })
 
-    # 1. Cheapest single model, and 2. best single model (TD 1 table: 20B 19/20, 120B 20/20).
     add("Single model: gpt-oss-20b (cheapest)", {c: ([M20], value(M20, c)) for c in cases})
     add("Single model: gpt-oss-120b (best)", {c: ([M120], value(M120, c)) for c in cases})
 
-    # 3. and 4. Quorums with our vote_k_sur_n: every member queried counts as a call.
     def quorum(models, k):
         plan = {}
         for c in cases:
@@ -156,13 +190,13 @@ def main():
     add("2-of-3 quorum (120B, Cohere, Qwen)", quorum(PANEL_3, 2))
     add("3-of-5 quorum (five TD 1 models)", quorum(PANEL_5, 3))
 
-    # 5. Routing rule, dashboard use: first model of the family only (td2/C-routing/routing-rule.md).
+    # Routing rule (td2/C-routing/routing-rule.md), dashboard use: first model of the family only.
     first = {"F1/F3": M20, "F2": M120, "F2b": M20}
     add("Routing rule, dashboard use (first model only)", {c: ([first[fam[c]]], value(first[fam[c]], c)) for c in cases})
 
-    # 6. Routing rule, customer use: first model + quorum check (2-of-3 on F1/F3, 3-of-5 on F2 and F2b).
-    #    The delivered value is the quorum's; an abstention goes to human review. The first model is
-    #    already a member of the quorum on F2 (120B) and on F2b (20B), so it is not called twice there.
+    # Routing rule, customer use: first model + quorum (2-of-3 on F1/F3, 3-of-5 on F2 and F2b);
+    # the quorum's value is delivered, an abstention goes to human review. On F2 and F2b the
+    # first model is a member of the quorum, so it is not called twice.
     plan = {}
     for c in cases:
         if fam[c] == "F1/F3":
@@ -174,18 +208,41 @@ def main():
         plan[c] = (models, d["value"] if d["consensus"] else "abstain")
     add("Routing rule, customer use (first model + quorum)", plan)
 
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
+    # Model of the day, replayed rows (pilot run): no billed route is served for it.
+    add("Model of the day alone: ling-3.0-flash-sante (replay)", {c: ([DAY], value(DAY, c)) for c in cases})
+
+    with open(TD3 / "configurations-td3.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(configs[0]))
         w.writeheader()
         w.writerows(configs)
 
-    print("| Configuration | Correct / abstentions / wrong | Calls | Priced calls | API equivalent (20 q.) | Per question | Real spend |")
-    print("|---|---|---|---|---|---|---|")
+    def show(total, sub):
+        if total != "N/A":
+            return total
+        return f"N/A (subtotal {sub.split(' ')[0]})" if sub[:1].isdigit() else "N/A (no billed route)"
+
+    lines = [
+        "# TD 3 — Configuration table",
+        "",
+        f"Source: `python3 td3/cost_configurations.py`, run on `traces-td1.csv` (100 real calls of 21 October 2026, "
+        f"no retry) and `td3/traces-day-model.csv` (model of the day, replayed pilot rows). API equivalent in USD "
+        f"excl. tax: tokens x Groq Developer prices of {dates['day']} (`td3/day-prices.csv`); the kit prices of "
+        f"{dates['kit']} are given for comparison. Real spend is a separate column (`td3/preuves-prix-depense.md`). "
+        "N/A = at least one call has no billed price of the exact same model (Cohere, Dots, model of the day); the known "
+        "subtotal and its coverage are in `configurations-td3.csv`, and are not the total. Reasoning tokens are inside "
+        "`tokens_completion` (Groq) and are not added.",
+        "",
+        f"| Configuration | Correct / abstentions / wrong | Calls | API equivalent, prices {dates['day']} | Per question | "
+        f"API equivalent, kit prices {dates['kit']} | Real spend |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for c in configs:
-        api = c["api_equivalent_usd"] if c["api_equivalent_usd"] != "N/A" else f"N/A (subtotal {c['known_subtotal_usd'].split(' ')[0]})"
-        print(f"| {c['configuration']} | {c['correct']} / {c['abstentions']} / {c['incorrect']} | {c['calls_incl_retries']} | "
-              f"{c['priced_calls']} | {api} | {c['api_usd_per_question']} | 0 (free plans, evidence) |")
-    print(f"\nWritten: {OUT.relative_to(ROOT)}")
+        spend = "N/A, replay" if c["nature"] == "replay" else "0"
+        lines.append(f"| {c['configuration']} | {c['correct']} / {c['abstentions']} / {c['incorrect']} | "
+                     f"{c['calls_incl_retries']} | {show(c['api_day_usd'], c['api_day_known_subtotal'])} | "
+                     f"{c['api_day_usd_per_question']} | {show(c['api_kit_usd'], c['api_kit_known_subtotal'])} | {spend} |")
+    (TD3 / "configurations-td3.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[4:]))
 
 
 if __name__ == "__main__":
