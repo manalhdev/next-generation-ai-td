@@ -34,6 +34,7 @@ DAY = "inclusionai/ling-3.0-flash-sante:free"
 PROVIDER = {M120: "groq", M20: "groq", QWEN: "groq", COHERE: "openrouter", DOTS: "openrouter", DAY: "openrouter"}
 PANEL_3 = [M120, COHERE, QWEN]          # fixed panel of atelier-vote.py
 PANEL_5 = [M120, COHERE, QWEN, M20, DOTS]
+PANEL_DAY = [M120, M20, DAY]            # 2-of-3 quorum of the day (statement, line 5)
 
 
 def number(text):
@@ -118,6 +119,7 @@ def main():
     def add(name, plan):
         """plan: {case: (models called, delivered value or 'abstain')}."""
         n_calls = 0
+        known = 0                    # calls that returned token counters
         natures = set()
         cost = {"day": [0, 0.0, 0, 0], "kit": [0, 0.0, 0, 0]}   # priced calls, usd, input, output
         counts = {"correct": 0, "incorrect": 0, "abstention": 0, "error": 0}
@@ -133,6 +135,7 @@ def main():
                     natures.add(r["nature"])
                     if r["tokens_prompt"] == "" or r["tokens_completion"] == "":
                         continue
+                    known += 1
                     i, o_ = int(r["tokens_prompt"]), int(r["tokens_completion"])
                     for which in ("day", "kit"):
                         p = prices.get(m, {}).get(which)
@@ -154,9 +157,17 @@ def main():
         day_total, day_per_q, day_sub = total("day")
         kit_total, kit_per_q, kit_sub = total("kit")
         replay = natures == {"replay"}
+        mixed = natures == {"real", "replay"}
+        if replay:
+            spend = "not consumption of the day (replayed pilot counters)"
+        elif mixed:
+            spend = ("0 USD for the real calls (td3/preuves-prix-depense.md); "
+                     "the replayed rows of the model of the day are not consumption of the day")
+        else:
+            spend = "0 USD (Groq Free plan, OpenRouter :free routes with cost_native 0; td3/preuves-prix-depense.md)"
         configs.append({
             "configuration": name,
-            "nature": "/".join(sorted(natures)),
+            "nature": " + ".join(sorted(natures)),
             "cases": len(plan),
             "correct": counts["correct"],
             "abstentions": counts["abstention"],
@@ -164,6 +175,9 @@ def main():
             "errors": counts["error"],
             "wrong_cases": " ".join(wrong),
             "calls_incl_retries": n_calls,
+            "known_usage_attempts": known,
+            "costed_attempts_day": cost["day"][0],
+            "coverage_day": f"{cost['day'][0]}/{known}" if known else "N/A",
             "input_tokens": sum(int(r["tokens_prompt"] or 0) for (m, c), rs in calls.items()
                                 for r in rs if c in plan and m in plan[c][0]),
             "output_tokens": sum(int(r["tokens_completion"] or 0) for (m, c), rs in calls.items()
@@ -173,8 +187,7 @@ def main():
             "api_day_known_subtotal": day_sub,
             "api_kit_usd": kit_total,
             "api_kit_known_subtotal": kit_sub,
-            "real_spend": ("not consumption of the day (replayed pilot counters)" if replay else
-                           "0 USD (Groq Free plan, OpenRouter :free routes with cost_native 0; td3/preuves-prix-depense.md)"),
+            "real_spend": spend,
             "price_source": f"Groq Developer {dates['day']} and kit {dates['kit']}, td3/day-prices.csv",
         })
 
@@ -188,6 +201,8 @@ def main():
             plan[c] = (models, d["value"] if d["consensus"] else "abstain")
         return plan
     add("2-of-3 quorum (120B, Cohere, Qwen)", quorum(PANEL_3, 2))
+    # Line 5 of the statement: the 2-of-3 quorum of the day (120B, 20B, model of the day).
+    add("2-of-3 quorum of the day (120B, 20B, model of the day)", quorum(PANEL_DAY, 2))
     add("3-of-5 quorum (five TD 1 models)", quorum(PANEL_5, 3))
 
     # Routing rule (td2/C-routing/routing-rule.md), dashboard use: first model of the family only.
@@ -232,14 +247,14 @@ def main():
         "subtotal and its coverage are in `configurations-td3.csv`, and are not the total. Reasoning tokens are inside "
         "`tokens_completion` (Groq) and are not added.",
         "",
-        f"| Configuration | Correct / abstentions / wrong | Calls | API equivalent, prices {dates['day']} | Per question | "
+        f"| Configuration | Correct / abstentions / wrong | Calls | Coverage | API equivalent, prices {dates['day']} | Per question | "
         f"API equivalent, kit prices {dates['kit']} | Real spend |",
-        "|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for c in configs:
-        spend = "N/A, replay" if c["nature"] == "replay" else "0"
+        spend = {"replay": "N/A, replay", "real + replay": "0 (real calls); replay not counted"}.get(c["nature"], "0")
         lines.append(f"| {c['configuration']} | {c['correct']} / {c['abstentions']} / {c['incorrect']} | "
-                     f"{c['calls_incl_retries']} | {show(c['api_day_usd'], c['api_day_known_subtotal'])} | "
+                     f"{c['calls_incl_retries']} | {c['coverage_day']} | {show(c['api_day_usd'], c['api_day_known_subtotal'])} | "
                      f"{c['api_day_usd_per_question']} | {show(c['api_kit_usd'], c['api_kit_known_subtotal'])} | {spend} |")
     (TD3 / "configurations-td3.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[4:]))
