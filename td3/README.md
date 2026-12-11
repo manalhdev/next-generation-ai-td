@@ -31,12 +31,10 @@ The script reads `traces-td1.csv`, `reference-td1.csv`, `questions-td1.json`, `s
 
 Formula (Lecture 3, slide 23): `cost = (input tokens x input price + output tokens x output price) / 1,000,000`, prices in USD excl. tax per million tokens. Output tokens = `tokens_completion` (the reasoning tokens are already inside it on Groq, `td3/preuves-prix-depense.md` section 3).
 
-<!-- TO FILL from ONE line of traces-td1.csv: give the cell_id and its line number. -->
-
-- Trace line: `traces-td1.csv`, line `__`, `cell_id` `groq:openai/gpt-oss-120b:C__`
+- Trace line: `traces-td1.csv`, line 18 (the line where the record starts), `cell_id` `groq:openai/gpt-oss-120b:C09`, real call of 2026-10-21
 - Model: `openai/gpt-oss-120b`, route Groq Developer, price line `td3/day-prices.csv` line 2 (0.33 in / 0.71 out, 2026-12-02, https://console.groq.com/docs/models)
-- Tokens: input `____` (`tokens_prompt`), output `____` (`tokens_completion`)
-- Calculation: (`____` x 0.33 + `____` x 0.71) / 1,000,000 = `________` USD
+- Tokens: input `632` (`tokens_prompt`), output `539` (`tokens_completion`; its 440 `tokens_reasoning` are already inside and are not added)
+- Calculation: (`632` x 0.33 + `539` x 0.71) / 1,000,000 = 0.00020856 + 0.00038269 = `0.000591` USD
 
 Check on the whole configuration line (same rule, totals of `configurations-td3.csv`):
 
